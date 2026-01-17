@@ -6,7 +6,7 @@ type Body struct {
 	Velocity Vector
 }
 
-// Force is represented simply as a vector
+// Returns the force applied on b1 by b2 as a 2d vector
 func (b1 Body) GravitationalForce(b2 Body) Vector {
 	distance := b2.Position.Subtract(b1.Position)
 	distanceNorm := distance.Normalize()
@@ -18,4 +18,8 @@ func (b1 Body) GravitationalForce(b2 Body) Vector {
 	}
 
 	return distanceNorm.Scale(G * ((b1.Mass * b2.Mass) / (r * r)))
+}
+
+func (b Body) Accelerate(force Vector) Vector {
+	return force.Scale(1.0 / b.Mass)
 }
