@@ -9,6 +9,10 @@ type Vector struct {
 	X, Y float64
 }
 
+func (v1 Vector) Equals(v2 Vector) bool {
+	return (v1.X == v2.X) && (v1.Y == v2.Y)
+}
+
 // All the following mathematical functions can be used as the following:
 // v1 = Vector{1,2}
 // v2 = Vector{3,4}
