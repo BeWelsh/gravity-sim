@@ -20,6 +20,14 @@ func (b1 Body) GravitationalForce(b2 Body) Vector {
 	return distanceNorm.Scale(G * ((b1.Mass * b2.Mass) / (r * r)))
 }
 
-func (b Body) Accelerate(force Vector) Vector {
-	return force.Scale(1.0 / b.Mass)
+// Update position and velocity of a body from net force
+func (b *Body) UpdateBodyKinematics(force Vector) {
+	acc := force.Scale(1.0 / b.Mass)
+
+	// x = x0 + vi*t + (1/2)at^2
+	var deltaPos = b.Velocity.Scale(dt).Add(acc.Scale(0.5 * dt * dt))
+	b.Position = b.Position.Add(deltaPos)
+
+	// Vf = Vi + at
+	b.Velocity = b.Velocity.Add(acc.Scale(dt))
 }

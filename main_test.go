@@ -62,11 +62,3 @@ func TestGravitationalForceCalc(t *testing.T) {
 		t.Errorf("Gravitational Force failed: got %v, want {11.76, 15.68}", result)
 	}
 }
-
-func TestAccelerationCalc(t *testing.T) {
-	result := b1.Accelerate(force)
-
-	if math.Round(result.X*100)/100 != .2 || math.Round(result.Y*100)/100 != .5 {
-		t.Errorf("Acceleration failed: got %v, want {0.2, 0.5}", result)
-	}
-}
