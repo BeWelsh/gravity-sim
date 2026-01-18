@@ -1,7 +1,9 @@
 package main
 
-import "testing"
-import "math"
+import (
+	"math"
+	"testing"
+)
 
 var (
 	v1 = Vector{3, 4}
@@ -50,9 +52,8 @@ func TestVectorNormalize(t *testing.T) {
 
 // BODIES TEST
 var (
-	b1    = Body{Mass: 10, Position: Vector{0, 0}, Velocity: Vector{0, 0}}
-	b2    = Body{Mass: 5, Position: Vector{3, 4}, Velocity: Vector{0, 0}}
-	force = Vector{2, 5}
+	b1 = Body{Mass: 10, Position: Vector{0, 0}, Velocity: Vector{0, 0}}
+	b2 = Body{Mass: 5, Position: Vector{3, 4}, Velocity: Vector{0, 0}}
 )
 
 func TestGravitationalForceCalc(t *testing.T) {
@@ -60,5 +61,43 @@ func TestGravitationalForceCalc(t *testing.T) {
 
 	if math.Round(result.X*100)/100 != 11.76 || math.Round(result.Y*100)/100 != 15.68 {
 		t.Errorf("Gravitational Force failed: got %v, want {11.76, 15.68}", result)
+	}
+}
+
+func TestUpdateKinematics(t *testing.T) {
+	cases := []struct {
+		name    string
+		body    Body
+		force   Vector
+		wantPos Vector
+		wantVel Vector
+	}{
+		{
+			name:    "zero force, drifting body",
+			body:    Body{Mass: 1, Position: Vector{0, 0}, Velocity: Vector{1, 0}},
+			force:   Vector{0, 0},
+			wantPos: Vector{1, 0}, // after dt=1
+			wantVel: Vector{1, 0},
+		},
+		{
+			name:    "acceleration from rest",
+			body:    Body{Mass: 4, Position: Vector{9, 870}, Velocity: Vector{0, 0}},
+			force:   Vector{4, -88},
+			wantPos: Vector{9.5, 859},
+			wantVel: Vector{1, -22},
+		},
+	}
+
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			tc.body.UpdateBodyKinematics(tc.force)
+
+			if !tc.body.Position.Equals(tc.wantPos) {
+				t.Errorf("Kinematic Body Update failed (position): got %v, want %v", tc.body.Position, tc.wantPos)
+			}
+			if !tc.body.Velocity.Equals(tc.wantVel) {
+				t.Errorf("Kinematic Body Update failed (velocity): got %v, want %v", tc.body.Velocity, tc.wantVel)
+			}
+		})
 	}
 }
