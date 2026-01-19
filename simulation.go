@@ -1,9 +1,5 @@
 package main
 
-import (
-	"fmt"
-)
-
 var bodies = []Body{
 	{Mass: 1, Position: Vector{0, 0}, Velocity: Vector{0, 0}},
 	{Mass: 2, Position: Vector{0, 1}, Velocity: Vector{0, 1}},
@@ -14,7 +10,6 @@ var forces = make([]Vector, len(bodies))
 var elapsed = 0.0
 
 func simulateLoop() {
-	fmt.Println(forces)
 	// run time steps
 	for elapsed < 100 {
 		updateForcesAndBodies(forces, bodies, dt)
@@ -39,4 +34,14 @@ func updateForcesAndBodies(forces []Vector, bodies []Body, dt float64) {
 		// By the time we reach this point, all forces concerning bodies[i] have been counted for
 		bodies[i].UpdateBodyKinematics(forces[i], dt)
 	}
+}
+
+func totalMomentum(bodies []Body) Vector {
+	momentum := Vector{}
+
+	for i := range bodies {
+		momentum = momentum.Add(bodies[i].Momentum())
+	}
+
+	return momentum
 }
