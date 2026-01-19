@@ -54,6 +54,7 @@ func TestVectorNormalize(t *testing.T) {
 var (
 	b1 = Body{Mass: 10, Position: Vector{0, 0}, Velocity: Vector{0, 0}}
 	b2 = Body{Mass: 5, Position: Vector{3, 4}, Velocity: Vector{0, 0}}
+	b3 = Body{Mass: 3.3, Position: Vector{3, 4}, Velocity: Vector{1.2, 0}}
 )
 
 func TestGravitationalForceCalc(t *testing.T) {
@@ -61,6 +62,14 @@ func TestGravitationalForceCalc(t *testing.T) {
 
 	if math.Round(result.X*100)/100 != 11.76 || math.Round(result.Y*100)/100 != 15.68 {
 		t.Errorf("Gravitational Force failed: got %v, want {11.76, 15.68}", result)
+	}
+}
+
+func TestMomentum(t *testing.T) {
+	result := b3.Momentum()
+
+	if math.Round(result.X*100)/100 != 3.96 || math.Round(result.Y*100)/100 != 0 {
+		t.Errorf("Momentum check failed: got %v, want {11.76, 15.68}", result)
 	}
 }
 

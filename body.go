@@ -31,3 +31,8 @@ func (b *Body) UpdateBodyKinematics(force Vector, dt float64) {
 	// Vf = Vi + at
 	b.Velocity = b.Velocity.Add(acc.Scale(dt))
 }
+
+// Momentum calculation for internal testing
+func (b Body) Momentum() Vector {
+	return b.Velocity.Scale(b.Mass)
+}
