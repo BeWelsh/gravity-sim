@@ -21,7 +21,7 @@ func (b1 Body) GravitationalForce(b2 Body) Vector {
 }
 
 // Update position and velocity of a body from net force
-func (b *Body) UpdateBodyKinematics(force Vector) {
+func (b *Body) UpdateBodyKinematics(force Vector, dt float64) {
 	acc := force.Scale(1.0 / b.Mass)
 
 	// x = x0 + vi*t + (1/2)at^2

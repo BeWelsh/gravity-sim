@@ -90,7 +90,7 @@ func TestUpdateKinematics(t *testing.T) {
 
 	for _, tc := range cases {
 		t.Run(tc.name, func(t *testing.T) {
-			tc.body.UpdateBodyKinematics(tc.force)
+			tc.body.UpdateBodyKinematics(tc.force, 1)
 
 			if !tc.body.Position.Equals(tc.wantPos) {
 				t.Errorf("Kinematic Body Update failed (position): got %v, want %v", tc.body.Position, tc.wantPos)
