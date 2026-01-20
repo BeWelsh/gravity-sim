@@ -4,5 +4,9 @@ package main
 
 const (
 	G  = 9.8 // Acceleration of gravity
-	dt = 1
+	dt = .016
 )
+
+func main() {
+	simulateLoop()
+}

@@ -50,10 +50,25 @@ func TestVectorNormalize(t *testing.T) {
 	}
 }
 
+func TestVectorNealyEquals(t *testing.T) {
+	result := v1.NearlyEquals(Vector{3.01, 4.01}, .01)
+
+	if !result {
+		t.Errorf("Nealy Equals failed (returned false): vectors %v, and %v are within %f", v1, Vector{3.01, 4.01}, .01)
+	}
+
+	result2 := v1.NearlyEquals(Vector{3.01, 4.01}, .001)
+
+	if result2 {
+		t.Errorf("Nealy Equals failed(returned true): vectors %v, and %v are not within %f", v1, Vector{3.01, 4.01}, .001)
+	}
+}
+
 // BODIES TEST
 var (
 	b1 = Body{Mass: 10, Position: Vector{0, 0}, Velocity: Vector{0, 0}}
 	b2 = Body{Mass: 5, Position: Vector{3, 4}, Velocity: Vector{0, 0}}
+	b3 = Body{Mass: 3.3, Position: Vector{3, 4}, Velocity: Vector{1.2, 0}}
 )
 
 func TestGravitationalForceCalc(t *testing.T) {
@@ -61,6 +76,14 @@ func TestGravitationalForceCalc(t *testing.T) {
 
 	if math.Round(result.X*100)/100 != 11.76 || math.Round(result.Y*100)/100 != 15.68 {
 		t.Errorf("Gravitational Force failed: got %v, want {11.76, 15.68}", result)
+	}
+}
+
+func TestMomentum(t *testing.T) {
+	result := b3.Momentum()
+
+	if math.Round(result.X*100)/100 != 3.96 || math.Round(result.Y*100)/100 != 0 {
+		t.Errorf("Momentum check failed: got %v, want {11.76, 15.68}", result)
 	}
 }
 
@@ -90,7 +113,7 @@ func TestUpdateKinematics(t *testing.T) {
 
 	for _, tc := range cases {
 		t.Run(tc.name, func(t *testing.T) {
-			tc.body.UpdateBodyKinematics(tc.force)
+			tc.body.UpdateBodyKinematics(tc.force, 1)
 
 			if !tc.body.Position.Equals(tc.wantPos) {
 				t.Errorf("Kinematic Body Update failed (position): got %v, want %v", tc.body.Position, tc.wantPos)
@@ -99,5 +122,28 @@ func TestUpdateKinematics(t *testing.T) {
 				t.Errorf("Kinematic Body Update failed (velocity): got %v, want %v", tc.body.Velocity, tc.wantVel)
 			}
 		})
+	}
+}
+
+// SIMULATION TESTING
+func TestSimLoopWithNetMomentum(t *testing.T) {
+	// Sim setup
+	bodies = []Body{b1, b2, b3}
+	var forces = make([]Vector, len(bodies))
+
+	// Initial net momentum
+	p1 := totalMomentum(bodies)
+
+	// run N steps
+	for i := 0; i < 1000; i++ {
+		updateForcesAndBodies(forces, bodies, 1)
+		forces = make([]Vector, len(bodies))
+	}
+
+	// after simulation (should be same as initial)
+	p2 := totalMomentum(bodies)
+
+	if !p1.NearlyEquals(p2, 1e-9) {
+		t.Errorf("Net Momentum check failed: initial= %v, final = %v", p1, p2)
 	}
 }
