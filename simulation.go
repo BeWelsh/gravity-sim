@@ -1,5 +1,9 @@
 package main
 
+import (
+	"fmt"
+)
+
 var bodies = []Body{
 	{Mass: 1, Position: Vector{0, 0}, Velocity: Vector{0, 0}},
 	{Mass: 2, Position: Vector{0, 1}, Velocity: Vector{0, 1}},
@@ -7,17 +11,18 @@ var bodies = []Body{
 }
 var forces = make([]Vector, len(bodies))
 
-var elapsed = 0.0
-
 func simulateLoop() {
+	const simLength = 10.0
 	// run time steps
-	for elapsed < 100 {
+	for elapsed := 0.0; elapsed < simLength; elapsed += dt {
 		updateForcesAndBodies(forces, bodies, dt)
 		//render
-		forces = make([]Vector, len(bodies))
-		elapsed += dt
-	}
+		for i, b := range bodies {
+			fmt.Printf("Body %d: (%.2f, %.2f)\n", i, b.Position.X, b.Position.Y)
+		}
 
+		forces = make([]Vector, len(bodies))
+	}
 }
 
 func updateForcesAndBodies(forces []Vector, bodies []Body, dt float64) {
