@@ -34,7 +34,7 @@ Forces are accumulated for each body, converted to accelerations, and integrated
 
 ## Roadmap
 
-- [ ] Basic n-body simulation
+- [x] Basic n-body simulation
 - [ ] Ebitengine rendering
 - [ ] Barnes-Hut algorithm (O(n log n) optimization)
 - [ ] Quadtree visualization
