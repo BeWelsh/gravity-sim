@@ -14,7 +14,7 @@ const (
 )
 
 func main() {
-	simulateLoop()
+	//simulateLoop()
 	ebiten.SetWindowSize(800, 600)
 	ebiten.SetWindowTitle("Gravitational Bodies")
 	if err := ebiten.RunGame(&Game{}); err != nil {
