@@ -28,7 +28,7 @@ func NewGame() *Game {
 
 func (g *Game) Update() error {
 	updateForcesAndBodies(g.forces, g.bodies, dt)
-	forces = make([]Vector, len(bodies))
+	g.forces = make([]Vector, len(bodies))
 	return nil
 }
 
