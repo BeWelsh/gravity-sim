@@ -11,26 +11,30 @@ import (
 const (
 	screenWidth  = 800
 	screenHeight = 600
-
-	frameOX     = 0
-	frameOY     = 32
-	frameWidth  = 32
-	frameHeight = 32
-	frameCount  = 8
 )
 
-type Game struct{}
+type Game struct {
+	bodies     []Body
+	forces     []Vector
+	trailLayer *ebiten.Image
+}
+
+func NewGame() *Game {
+	return &Game{
+		bodies: bodies,
+		forces: make([]Vector, len(bodies)),
+	}
+}
 
 func (g *Game) Update() error {
-	updateForcesAndBodies(forces, bodies, dt)
+	updateForcesAndBodies(g.forces, g.bodies, dt)
 	forces = make([]Vector, len(bodies))
 	return nil
 }
 
 func (g *Game) Draw(screen *ebiten.Image) {
-
-	for i := 0; i < len(bodies); i++ {
-		vector.FillCircle(screen, float32(bodies[i].Position.X+screenWidth/2), float32(bodies[i].Position.Y+screenHeight/2), float32(math.Sqrt(bodies[i].Mass)), color.White, true)
+	for _, b := range g.bodies {
+		vector.FillCircle(screen, float32(b.Position.X+screenWidth/2), float32(b.Position.Y+screenHeight/2), float32(math.Sqrt(b.Mass)), color.White, false)
 	}
 }
 
