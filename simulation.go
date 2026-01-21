@@ -5,9 +5,9 @@ import (
 )
 
 var bodies = []Body{
-	{Mass: 1, Position: Vector{0, 0}, Velocity: Vector{0, 0}},
-	{Mass: 2, Position: Vector{0, 1}, Velocity: Vector{0, 1}},
-	{Mass: 3, Position: Vector{1, 0}, Velocity: Vector{1, 0}},
+	{Mass: 100, Position: Vector{0, 0}, Velocity: Vector{0, 0}},
+	{Mass: 2, Position: Vector{10, 100}, Velocity: Vector{0, 0}},
+	{Mass: 3, Position: Vector{100, 280}, Velocity: Vector{10, 0}},
 }
 var forces = make([]Vector, len(bodies))
 

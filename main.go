@@ -9,7 +9,7 @@ import (
 )
 
 const (
-	G  = 9.8 // Acceleration of gravity
+	G  = 300 // Acceleration of gravity
 	dt = .016
 )
 
