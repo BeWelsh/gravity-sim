@@ -147,3 +147,55 @@ func TestSimLoopWithNetMomentum(t *testing.T) {
 		t.Errorf("Net Momentum check failed: initial= %v, final = %v", p1, p2)
 	}
 }
+
+// QUADTREE TESTING
+var (
+	n1 = Node{
+		Origin:       Vector{0, 0},
+		Width:        400.0,
+		Mass:         10.0,
+		CenterOfMass: Vector{0, 0},
+		Body:         &b1,
+	}
+	n2 = Node{
+		Origin:       Vector{0, 0},
+		Width:        800.0,
+		Mass:         10.0,
+		CenterOfMass: Vector{0, 0},
+		Body:         &b1,
+		Quadrants:    [4]*Node{nil, nil, nil, &n1},
+	}
+)
+
+func TestIsLeaf(t *testing.T) {
+	if !n1.IsLeaf() {
+		t.Errorf("Leaf Check Failed: has no children but returned False")
+	}
+
+	if n2.IsLeaf() {
+		t.Errorf("Leaf Check Failed: has children but returned True")
+	}
+}
+
+func TestContains(t *testing.T) {
+	p1 := Vector{0, 0}
+	p2 := Vector{800, 799}
+	p3 := Vector{399, 400}
+	p4 := Vector{399, 399}
+	// Bottom bounds inclusive
+	if !n2.Contains(p1) {
+		t.Errorf("Contains Check Failed: Position %v within bounds [Origin: %v, Width: %f]", p1, n1.Origin, n1.Width)
+	}
+
+	// Upper bounds exclusive
+	if n2.Contains(p2) {
+		t.Errorf("Contains Check Failed: Position %v not within bounds [Origin: %v, Width: %f]", p2, n1.Origin, n1.Width)
+	}
+	if n1.Contains(p3) {
+		t.Errorf("Contains Check Failed: Position %v not within bounds [Origin: %v, Width: %f]", p3, n1.Origin, n1.Width)
+	}
+
+	if !n1.Contains(p4) {
+		t.Errorf("Contains Check Failed: Position %v within bounds [Origin: %v, Width: %f]", p4, n1.Origin, n1.Width)
+	}
+}
