@@ -6,6 +6,12 @@ type Body struct {
 	Velocity Vector
 }
 
+func (b1 Body) Equals(b2 Body) bool {
+	return b1.Mass == b2.Mass &&
+		b1.Position.NearlyEquals(b2.Position, epsilon) &&
+		b1.Velocity.NearlyEquals(b2.Velocity, epsilon)
+}
+
 // Returns the force applied on b1 by b2 as a 2d vector
 func (b1 Body) GravitationalForce(b2 Body) Vector {
 	distance := b2.Position.Subtract(b1.Position)

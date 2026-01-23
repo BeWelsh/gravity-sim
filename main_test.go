@@ -69,7 +69,19 @@ var (
 	b1 = Body{Mass: 10, Position: Vector{0, 0}, Velocity: Vector{0, 0}}
 	b2 = Body{Mass: 5, Position: Vector{3, 4}, Velocity: Vector{0, 0}}
 	b3 = Body{Mass: 3.3, Position: Vector{3, 4}, Velocity: Vector{1.2, 0}}
+
+	equalsb1 = Body{Mass: 10, Position: Vector{0, 0}, Velocity: Vector{0, 0}}
 )
+
+func TestBodyEquals(t *testing.T) {
+	if b1.Equals(b2) {
+		t.Errorf("Body Equals() failed, Expected false, got true for bodies b1: %v, b2: %v", b1, b2)
+	}
+
+	if !b1.Equals(equalsb1) {
+		t.Errorf("Body Equals() failed, Expected true, got true for bodies b1: %v, b2: %v", b1, equalsb1)
+	}
+}
 
 func TestGravitationalForceCalc(t *testing.T) {
 	result := b1.GravitationalForce(b2)
@@ -233,3 +245,19 @@ func TestCreateQuadrants(t *testing.T) {
 		t.Errorf("Width of NE quadrant incorrect: Expected 200.0, Got: %f", n1.Quadrants[0].Width)
 	}
 }
+
+// BARNES-HUT QUADTREE
+var barnesBodies = []Body{
+	{Mass: 10, Position: Vector{145, 655}},
+	{Mass: 15, Position: Vector{105, 710}},
+	{Mass: 20, Position: Vector{595, 615}},
+	{Mass: 25, Position: Vector{655, 545}},
+	{Mass: 18, Position: Vector{625, 635}},
+	{Mass: 30, Position: Vector{295, 185}},
+	{Mass: 12, Position: Vector{315, 165}},
+}
+
+// func TestConstruct(t *testing.T) {
+// 	n := Construct(barnesBodies)
+// 	// Compare:
+// }

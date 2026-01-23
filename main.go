@@ -9,8 +9,9 @@ import (
 )
 
 const (
-	G  = 6000 // Acceleration of gravity
-	dt = .016
+	G       = 6000 // Acceleration of gravity
+	dt      = .016
+	epsilon = 1e-6
 )
 
 var bodies = []Body{
