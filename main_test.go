@@ -211,3 +211,25 @@ func TestUpdateCenterOfMass(t *testing.T) {
 		t.Errorf("Center of mass update failed: Expected {1.36, 1.81}, Got %v", n2.CenterOfMass)
 	}
 }
+
+func TestCreateQuadrants(t *testing.T) {
+	// n1.CreateQuadrants()
+
+	// if n1.Quadrants[0].Origin.NearlyEquals(Vector{200.0, 200.0}, 0) {
+	// 	t.Errorf("Origin of NE quadrant incorrect: Expected {200.0, 200.0}, Got: %v", n1.Quadrants[0].Origin)
+	// }
+	// if n1.Quadrants[1].Origin.NearlyEquals(Vector{200.0, 200.0}, 0) {
+	// 	t.Errorf("Origin of NW quadrant incorrect: Expected {0, 200.0}, Got: %v", n1.Quadrants[1].Origin)
+	// }
+	// if n1.Quadrants[2].Origin.NearlyEquals(Vector{200.0, 200.0}, 0) {
+	// 	t.Errorf("Origin of SE quadrant incorrect: Expected {200.0, 0}, Got: %v", n1.Quadrants[2].Origin)
+	// }
+	// if n1.Quadrants[3].Origin.NearlyEquals(Vector{0, 0}, 0) {
+	// 	t.Errorf("Origin of SW quadrant incorrect: Expected {0, 0}, Got: %v", n1.Quadrants[3].Origin)
+	// }
+
+	// // Check if new width is assigned (old width/2)
+	// if n1.Quadrants[0].Width != 200.0 {
+	// 	t.Errorf("Width of NE quadrant incorrect: Expected 200.0, Got: %f", n1.Quadrants[0].Width)
+	// }
+}
