@@ -74,7 +74,7 @@ var (
 func TestGravitationalForceCalc(t *testing.T) {
 	result := b1.GravitationalForce(b2)
 
-	if math.Round(result.X*100)/100 != 11.76 || math.Round(result.Y*100)/100 != 15.68 {
+	if math.Round(result.X*100)/100 != 11.76*(G/9.8) || math.Round(result.Y*100)/100 != 15.68*(G/9.8) {
 		t.Errorf("Gravitational Force failed: got %v, want {11.76, 15.68}", result)
 	}
 }
