@@ -199,3 +199,15 @@ func TestContains(t *testing.T) {
 		t.Errorf("Contains Check Failed: Position %v within bounds [Origin: %v, Width: %f]", p4, n1.Origin, n1.Width)
 	}
 }
+
+func TestUpdateCenterOfMass(t *testing.T) {
+	n2.UpdateCenterOfMass(b2)
+	if !n2.CenterOfMass.NearlyEquals(Vector{1, 1.3333}, .01) {
+		t.Errorf("Center of mass update failed: Expected {1, 1.333...}, Got %v", n2.CenterOfMass)
+	}
+
+	n2.UpdateCenterOfMass(b3)
+	if !n2.CenterOfMass.NearlyEquals(Vector{1.36, 1.81}, .01) {
+		t.Errorf("Center of mass update failed: Expected {1.36, 1.81}, Got %v", n2.CenterOfMass)
+	}
+}
