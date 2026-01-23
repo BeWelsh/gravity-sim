@@ -51,16 +51,16 @@ func TestVectorNormalize(t *testing.T) {
 }
 
 func TestVectorNealyEquals(t *testing.T) {
-	result := v1.NearlyEquals(Vector{3.01, 4.01}, .01)
+	result := v1.NearlyEquals(Vector{3.0000001, 4.0000001}, epsilon)
 
 	if !result {
-		t.Errorf("Nealy Equals failed (returned false): vectors %v, and %v are within %f", v1, Vector{3.01, 4.01}, .01)
+		t.Errorf("Nealy Equals failed (returned false): vectors %v, and %v are within %f", v1, Vector{3.01, 4.01}, epsilon)
 	}
 
-	result2 := v1.NearlyEquals(Vector{3.01, 4.01}, .001)
+	result2 := v1.NearlyEquals(Vector{3.01, 4.01}, epsilon)
 
 	if result2 {
-		t.Errorf("Nealy Equals failed(returned true): vectors %v, and %v are not within %f", v1, Vector{3.01, 4.01}, .001)
+		t.Errorf("Nealy Equals failed(returned true): vectors %v, and %v are not within %f", v1, Vector{3.01, 4.01}, epsilon)
 	}
 }
 
@@ -214,7 +214,7 @@ func TestContains(t *testing.T) {
 
 func TestUpdateCenterOfMass(t *testing.T) {
 	n2.UpdateCenterOfMass(b2)
-	if !n2.CenterOfMass.NearlyEquals(Vector{1, 1.3333}, .01) {
+	if !n2.CenterOfMass.NearlyEquals(Vector{1, 4.0 / 3.0}, epsilon) {
 		t.Errorf("Center of mass update failed: Expected {1, 1.333...}, Got %v", n2.CenterOfMass)
 	}
 
