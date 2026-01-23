@@ -35,11 +35,10 @@ func (n *Node) UpdateCenterOfMass(b Body) {
 func (n *Node) CreateQuadrants() {
 	newWidth := n.Width / 2
 	n.Quadrants = [4]*Node{
-		{Vector{n.Origin.X + newWidth, n.Origin.Y + newWidth}, newWidth, 0.0, Vector{}, nil, [4]*Node{}}, // NE
-		{Vector{n.Origin.X, n.Origin.Y + newWidth}, newWidth, 0.0, Vector{}, nil, [4]*Node{}},            // NW
-		{Vector{n.Origin.X + newWidth, n.Origin.Y}, newWidth, 0.0, Vector{}, nil, [4]*Node{}},            // SE
-		{n.Origin, newWidth, 0.0, Vector{}, nil, [4]*Node{}},                                             // SW
-
+		{Origin: Vector{n.Origin.X + newWidth, n.Origin.Y + newWidth}, Width: newWidth}, // NE
+		{Origin: Vector{n.Origin.X, n.Origin.Y + newWidth}, Width: newWidth},            // NW
+		{Origin: Vector{n.Origin.X + newWidth, n.Origin.Y}, Width: newWidth},            // SE
+		{Origin: n.Origin, Width: newWidth},                                             // SW
 	}
 }
 
