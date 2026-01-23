@@ -36,9 +36,9 @@ Forces are accumulated for each body, converted to accelerations, and integrated
 
 - [x] Basic n-body simulation
 - [x] Ebitengine rendering
-- [ ] User controlled body Creation
 - [ ] Barnes-Hut algorithm (O(n log n) optimization)
 - [ ] Quadtree visualization
+- [ ] User controlled body Creation
 - [ ] 3D support
 
 ## Resources
