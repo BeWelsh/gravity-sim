@@ -16,7 +16,7 @@ go run .
 
 ## How It Works
 
-The simulation uses a the Barnes-Hut Algorithm 0(nlogn) to approximate forces of distant bodies. We iterate through each body, calculating the gravitational force applied onto it by traversing a quadtree, opting to use the center of mass of certain clusters upon passing a specified threshold.
+The simulation uses a the Barnes-Hut Algorithm 0(nlogn) to approximate forces of distant bodies. We iterate through each body, calculating the gravitational force applied onto it by traversing a quadtree, opting to use the center of mass of certain clusters.
 
 ```
 F = G * m1 * m2 / r²
