@@ -177,6 +177,71 @@ var (
 		Body:         &b1,
 		Quadrants:    [4]*Node{nil, nil, nil, &n1},
 	}
+
+	n3 = Node{
+		Origin:       Vector{0, 0},
+		Width:        400.0,
+		Mass:         10.0,
+		CenterOfMass: Vector{1.1, 0},
+		Body:         &b1,
+	}
+	n4 = Node{
+		Origin:       Vector{0, 0},
+		Width:        800.0,
+		Mass:         10.0,
+		CenterOfMass: Vector{0, 0},
+		Body:         &b1,
+		Quadrants:    [4]*Node{nil, nil, nil, &n3},
+	}
+
+	bugTestTree1 = &Node{
+		Origin:       Vector{0, 0},
+		Width:        100,
+		Mass:         25,
+		CenterOfMass: Vector{50, 50},
+		Body:         nil,
+		Quadrants: [4]*Node{
+			{
+				Origin:       Vector{50, 50},
+				Width:        50,
+				Mass:         10,
+				CenterOfMass: Vector{60, 60},
+				Body:         &Body{Mass: 10, Position: Vector{60, 60}},
+				Quadrants:    [4]*Node{nil, nil, nil, nil},
+			},
+			{
+				Origin:       Vector{0, 50},
+				Width:        50,
+				Mass:         15,
+				CenterOfMass: Vector{25, 75},
+				Body:         &Body{Mass: 15, Position: Vector{25, 75}},
+				Quadrants:    [4]*Node{nil, nil, nil, nil},
+			},
+			nil,
+			nil,
+		},
+	}
+
+	bugTestTree3 = &Node{
+		Origin:       Vector{0, 0},
+		Width:        100,
+		Mass:         25,
+		CenterOfMass: Vector{50, 50},
+		Body:         nil,
+		Quadrants: [4]*Node{
+			{
+				Origin:       Vector{50, 50},
+				Width:        50,
+				Mass:         999, // different
+				CenterOfMass: Vector{60, 60},
+				Body:         &Body{Mass: 999, Position: Vector{60, 60}},
+				Quadrants:    [4]*Node{nil, nil, nil, nil},
+			},
+			nil,
+			nil,
+			nil,
+		},
+	}
 )
 
 func TestIsLeaf(t *testing.T) {
@@ -243,6 +308,24 @@ func TestCreateQuadrants(t *testing.T) {
 	// Check if new width is assigned (old width/2)
 	if n1.Quadrants[0].Width != 200.0 {
 		t.Errorf("Width of NE quadrant incorrect: Expected 200.0, Got: %f", n1.Quadrants[0].Width)
+	}
+}
+
+func TestTreeEquals(t *testing.T) {
+	if !n2.Equals(&n2) {
+		t.Errorf("Comparison of two identical QuadTrees failed (returned false): Node1: %v, Node2: %v", n2, n2)
+	}
+
+	if n2.Equals(&n1) {
+		t.Errorf("Comparison of two different QuadTrees failed (returned true): Node1: %v, Node2: %v", n2, n1)
+	}
+
+	if n2.Equals(&n4) {
+		t.Errorf("Comparison of two different QuadTrees failed (returned true): Node1: %v, Node2: %v", n2, n4)
+	}
+
+	if bugTestTree1.Equals(bugTestTree3) {
+		t.Error("This should be false")
 	}
 }
 

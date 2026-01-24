@@ -18,6 +18,45 @@ func (n Node) Contains(p Vector) bool {
 		p.Y >= n.Origin.Y && p.Y < n.Origin.Y+n.Width
 }
 
+func (n1 *Node) Equals(n2 *Node) bool {
+	// Check if in nil child
+	if n1 == nil && n2 == nil {
+		return true
+	}
+	if n1 == nil || n2 == nil {
+		return false
+	}
+
+	if !n1.Origin.NearlyEquals(n2.Origin, epsilon) ||
+		n1.Width != n2.Width ||
+		n1.Mass != n2.Mass ||
+		!n1.CenterOfMass.NearlyEquals(n2.CenterOfMass, epsilon) {
+		return false
+	}
+
+	if n1.Body == nil && n2.Body == nil {
+		// if both bodies are nil, don't return true, but skip body equals() check
+	} else if n1.Body == nil || n2.Body == nil {
+		return false
+	} else if !n1.Body.Equals(*n2.Body) {
+		return false
+	}
+
+	if n1.IsLeaf() && n2.IsLeaf() {
+		return true
+	} else if !n1.IsLeaf() && !n2.IsLeaf() {
+		// Loop through children, recursively checking equality
+		for i := range n1.Quadrants {
+			if !n1.Quadrants[i].Equals(n2.Quadrants[i]) {
+				return false
+			}
+		}
+		return true
+	}
+
+	return false
+}
+
 func (n *Node) UpdateCenterOfMass(b Body) {
 	// m = m1 + m2
 	newMass := n.Mass + b.Mass
@@ -43,10 +82,17 @@ func (n *Node) CreateQuadrants() {
 }
 
 // // To construct the Barnes-Hut tree, insert the bodies one after another.
-// func (n *Node) Construct(bodies []Body) {
+// func Construct(bodies []Body) Node {
+// 	n := Node{
+// 		Origin: Vector{0, 0},
+// 		Width:  screenWidth,
+// 	}
+
 // 	for _, b := range bodies {
 // 		n.Insert(b)
 // 	}
+
+// 	return n
 // }
 
 // func (n *Node) Insert(b Body) {
