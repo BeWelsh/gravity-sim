@@ -1,7 +1,5 @@
 package main
 
-import "fmt"
-
 type Node struct {
 	Origin       Vector // The Bottom left corner
 	Width        float64
@@ -33,14 +31,6 @@ func (n1 *Node) Equals(n2 *Node) bool {
 		n1.Width != n2.Width ||
 		n1.Mass != n2.Mass ||
 		!n1.CenterOfMass.NearlyEquals(n2.CenterOfMass, epsilon) {
-		fmt.Printf("The nodes in question are: %v, %v", n1.Origin, n2.Origin)
-
-		fmt.Println(!n1.Origin.NearlyEquals(n2.Origin, epsilon))
-		fmt.Println(n1.Width != n2.Width)
-		fmt.Println(n1.Mass != n2.Mass)
-		fmt.Printf("MAsses: n1: %v n2: %v", n1.Mass, n2.Mass)
-		fmt.Println(n1.CenterOfMass.NearlyEquals(n2.CenterOfMass, epsilon))
-		fmt.Print("I knew it would go wrong here")
 		return false
 	}
 

@@ -464,6 +464,7 @@ var barnesTree = &Node{
 }
 
 func TestConstruct(t *testing.T) {
+	epsilon = .1
 	n := Construct(barnesBodies)
 
 	if !n.Equals(barnesTree) {

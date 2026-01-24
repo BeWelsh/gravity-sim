@@ -11,8 +11,11 @@ import (
 const (
 	G        = 6000 // Acceleration of gravity
 	dt       = .016
-	epsilon  = .1  //1e-6
 	minWidth = 1.0 // minimum width of a quadtree node
+)
+
+var (
+	epsilon = 1e-6
 )
 
 var bodies = []Body{
