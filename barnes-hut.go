@@ -141,6 +141,36 @@ func (n *Node) Insert(b Body) {
 	}
 }
 
+// If the current node is an external node (and it is not body b), calculate the force exerted by the current node on b,
+// and add this amount to b’s net force.
+//
+//  Otherwise, calculate the ratio s/d. If s/d < θ, treat this internal node as a single body,
+// and calculate the force it exerts on body b, and add this amount to b’s net force.
+
+// Otherwise, run the procedure recursively on each of the current node’s children.
 func (n Node) BarnesHut(b Body) Vector {
-	return Vector{}
+	if n.Body != nil && (n.Body.Equals(b) || n.CenterOfMass.Equals(b.Position)) {
+		return Vector{}
+	}
+
+	if n.IsLeaf() {
+		if n.Body == nil {
+			return Vector{}
+		}
+		return b.GravitationalForce(*n.Body)
+	}
+
+	dist := n.CenterOfMass.Subtract(b.Position).Magnitude()
+
+	if n.Width/dist < theta {
+		return b.GravitationalForce(Body{Mass: n.Mass, Position: n.CenterOfMass})
+	} else {
+		f := Vector{}
+		for _, c := range n.Quadrants {
+			if c != nil {
+				f = f.Add(c.BarnesHut(b))
+			}
+		}
+		return f
+	}
 }

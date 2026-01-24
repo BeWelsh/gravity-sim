@@ -475,12 +475,13 @@ func TestBarnesHutForce(t *testing.T) {
 	b := barnesBodies[0]
 	force := Vector{}
 	for i := 0; i < len(barnesBodies)-2; i++ {
-		force.Add(b.GravitationalForce(barnesBodies[i]))
+		force = force.Add(b.GravitationalForce(barnesBodies[i]))
 	}
 
-	force.Add(b.GravitationalForce(Body{Mass: 42, Position: Vector{300.7142857, 179.2857143}}))
+	force = force.Add(b.GravitationalForce(Body{Mass: 42, Position: Vector{300.7142857, 179.2857143}}))
 
-	if !force.NearlyEquals(n.BarnesHut(b), epsilon) {
-		t.Errorf("Gravitational Force (Barnes-Hut) failed: got %v, want %v", n.BarnesHut(b), force)
+	var f = n.BarnesHut(b)
+	if !force.NearlyEquals(f, epsilon) {
+		t.Errorf("Gravitational Force (Barnes-Hut) failed: got %v, want %v", f, force)
 	}
 }
