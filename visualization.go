@@ -9,8 +9,8 @@ import (
 )
 
 const (
-	screenWidth  = 800
-	screenHeight = 600
+	screenWidth  = 2400
+	screenHeight = 1800
 )
 
 type Game struct {
