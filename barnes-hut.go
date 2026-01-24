@@ -1,5 +1,9 @@
 package main
 
+import (
+	"math"
+)
+
 type Node struct {
 	Origin       Vector // The Bottom left corner
 	Width        float64
@@ -83,9 +87,29 @@ func (n *Node) CreateQuadrants() {
 
 // To construct the Barnes-Hut tree, insert the bodies one after another.
 func Construct(bodies []Body) Node {
+	var bottomLeft = 32000.0
+	var topRight = -32000.0
+
+	for _, b := range bodies {
+		bottomLeft = min(b.Position.X, b.Position.Y, bottomLeft)
+		topRight = max(b.Position.X, b.Position.Y, topRight)
+	}
+
+	// Ensure it doesnt go outside bounds (-32000, -32000), (32000, 32000)
+	bottomLeft = max(bottomLeft, -32000)
+	topRight = min(topRight, 32000)
+
+	width := topRight - bottomLeft
+	width = math.Max(width, 800)   // minimum bound
+	width = math.Min(width, 64000) // maximum bound
+
+	// Center the origin
+	center := (bottomLeft + topRight) / 2
+	origin := Vector{center - width/2, center - width/2}
+
 	n := Node{
-		Origin: Vector{0, 0},
-		Width:  screenWidth,
+		Origin: origin,
+		Width:  width,
 	}
 
 	for _, b := range bodies {

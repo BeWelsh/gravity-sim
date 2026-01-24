@@ -9,8 +9,8 @@ import (
 )
 
 const (
-	screenWidth  = 800
-	screenHeight = 600
+	screenWidth  = 2400
+	screenHeight = 1800
 )
 
 type Game struct {
@@ -37,7 +37,7 @@ func (g *Game) Update() error {
 
 func (g *Game) Draw(screen *ebiten.Image) {
 	for _, b := range g.bodies {
-		vector.FillCircle(screen, float32(b.Position.X+screenWidth/2), float32(b.Position.Y+screenHeight/2), float32(math.Sqrt(b.Mass)), color.White, false)
+		vector.FillCircle(screen, float32(b.Position.X+screenWidth/2), float32(b.Position.Y+screenHeight/2), float32(math.Pow(b.Mass, .2)), color.White, false)
 	}
 }
 
