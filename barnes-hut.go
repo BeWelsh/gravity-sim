@@ -130,8 +130,15 @@ func (n *Node) Insert(b Body) {
 	// Then, recursively insert both b and c into the appropriate quadrant(s).
 	// Since b and c may still end up in the same quadrant, there may be several subdivisions during a single insertion.
 	// Finally, update the center-of-mass and total mass of x.
-	n.CreateQuadrants()
 	c := n.Body
+	n.UpdateCenterOfMass(b)
+	// if the bodies are in the same place (or the quadrant is too small), simply combine them
+	if n.Width < minWidth || b.Position == c.Position {
+		c.Mass += b.Mass
+		c.Position = n.CenterOfMass
+		return
+	}
+	n.CreateQuadrants()
 	n.Body = nil
 
 	for _, q := range n.Quadrants {
@@ -142,6 +149,4 @@ func (n *Node) Insert(b Body) {
 			q.Insert(*c)
 		}
 	}
-
-	n.UpdateCenterOfMass(b)
 }
