@@ -16,6 +16,13 @@ func updateForcesAndBodies(forces []Vector, bodies []Body, dt float64) {
 	}
 }
 
+func BarnesHutUpdateForcesAndBodies(forces []Vector, bodies []Body, n Node, dt float64) {
+	for i := 0; i < len(bodies); i++ {
+		forces[i] = n.BarnesHut(bodies[i])
+		bodies[i].UpdateBodyKinematics(forces[i], dt)
+	}
+}
+
 func totalMomentum(bodies []Body) Vector {
 	momentum := Vector{}
 

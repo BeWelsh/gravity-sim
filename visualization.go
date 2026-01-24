@@ -16,6 +16,7 @@ const (
 type Game struct {
 	bodies     []Body
 	forces     []Vector
+	root       Node
 	trailLayer *ebiten.Image
 }
 
@@ -23,12 +24,14 @@ func NewGame() *Game {
 	return &Game{
 		bodies: bodies,
 		forces: make([]Vector, len(bodies)),
+		root:   Construct(bodies),
 	}
 }
 
 func (g *Game) Update() error {
-	updateForcesAndBodies(g.forces, g.bodies, dt)
+	BarnesHutUpdateForcesAndBodies(g.forces, g.bodies, g.root, dt)
 	g.forces = make([]Vector, len(bodies))
+	g.root = Construct(bodies)
 	return nil
 }
 
