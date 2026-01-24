@@ -344,7 +344,7 @@ var barnesTree = &Node{
 	Origin:       Vector{0, 0},
 	Width:        800,
 	Mass:         130,
-	CenterOfMass: Vector{424.5, 477.58},
+	CenterOfMass: Vector{424.4615385, 477.5769231},
 	Body:         nil,
 	Quadrants: [4]*Node{
 		{
@@ -390,7 +390,7 @@ var barnesTree = &Node{
 			Origin:       Vector{400, 400},
 			Width:        400,
 			Mass:         63,
-			CenterOfMass: Vector{627.4, 592.94},
+			CenterOfMass: Vector{627.3809524, 592.9365079},
 			Body:         nil,
 			Quadrants: [4]*Node{
 				{
@@ -424,7 +424,7 @@ var barnesTree = &Node{
 			Origin:       Vector{0, 0},
 			Width:        400,
 			Mass:         42,
-			CenterOfMass: Vector{300.7, 179.3},
+			CenterOfMass: Vector{300.7142857, 179.2857143},
 			Body:         nil,
 			Quadrants: [4]*Node{
 				{Origin: Vector{0, 200}, Width: 200},
@@ -434,7 +434,7 @@ var barnesTree = &Node{
 					Origin:       Vector{200, 0},
 					Width:        200,
 					Mass:         42,
-					CenterOfMass: Vector{300.7, 179.3},
+					CenterOfMass: Vector{300.7142857, 179.2857143},
 					Body:         nil,
 					Quadrants: [4]*Node{
 						{
@@ -463,11 +463,24 @@ var barnesTree = &Node{
 	},
 }
 
-func TestConstruct(t *testing.T) {
-	epsilon = .1
-	n := Construct(barnesBodies)
+var n Node = Construct(barnesBodies)
 
+func TestConstruct(t *testing.T) {
 	if !n.Equals(barnesTree) {
 		t.Error("Constructing a Quadtree with Barnes-Hut failed")
+	}
+}
+
+func TestBarnesHutForce(t *testing.T) {
+	b := barnesBodies[0]
+	force := Vector{}
+	for i := 0; i < len(barnesBodies)-2; i++ {
+		force.Add(b.GravitationalForce(barnesBodies[i]))
+	}
+
+	force.Add(b.GravitationalForce(Body{Mass: 42, Position: Vector{300.7142857, 179.2857143}}))
+
+	if !force.NearlyEquals(n.BarnesHut(b), epsilon) {
+		t.Errorf("Gravitational Force (Barnes-Hut) failed: got %v, want %v", n.BarnesHut(b), force)
 	}
 }

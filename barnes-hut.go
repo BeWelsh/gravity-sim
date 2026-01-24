@@ -140,3 +140,7 @@ func (n *Node) Insert(b Body) {
 		}
 	}
 }
+
+func (n Node) BarnesHut(b Body) Vector {
+	return Vector{}
+}
