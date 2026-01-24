@@ -1,6 +1,7 @@
 package main
 
 import (
+	"fmt"
 	"math"
 	"testing"
 )
@@ -292,22 +293,22 @@ func TestUpdateCenterOfMass(t *testing.T) {
 func TestCreateQuadrants(t *testing.T) {
 	n1.CreateQuadrants()
 
-	if !n1.Quadrants[0].Origin.NearlyEquals(Vector{200, 200}, 0.0001) {
-		t.Errorf("Origin of NE quadrant incorrect: Expected {200, 200}, Got: %v", n1.Quadrants[0].Origin)
+	if !n1.Quadrants[0].Origin.NearlyEquals(Vector{0, 200}, 0.0001) {
+		t.Errorf("Origin of NW quadrant incorrect: Expected {0, 200}, Got: %v", n1.Quadrants[0].Origin)
 	}
-	if !n1.Quadrants[1].Origin.NearlyEquals(Vector{0, 200}, 0.0001) {
-		t.Errorf("Origin of NW quadrant incorrect: Expected {0, 200}, Got: %v", n1.Quadrants[1].Origin)
+	if !n1.Quadrants[1].Origin.NearlyEquals(Vector{200, 200}, 0.0001) {
+		t.Errorf("Origin of NE quadrant incorrect: Expected {200, 200}, Got: %v", n1.Quadrants[1].Origin)
 	}
-	if !n1.Quadrants[2].Origin.NearlyEquals(Vector{200, 0}, 0.0001) {
-		t.Errorf("Origin of SE quadrant incorrect: Expected {200, 0}, Got: %v", n1.Quadrants[2].Origin)
+	if !n1.Quadrants[2].Origin.NearlyEquals(Vector{0, 0}, 0.0001) {
+		t.Errorf("Origin of SW quadrant incorrect: Expected {0, 0}, Got: %v", n1.Quadrants[2].Origin)
 	}
-	if !n1.Quadrants[3].Origin.NearlyEquals(Vector{0, 0}, 0.0001) {
-		t.Errorf("Origin of SW quadrant incorrect: Expected {0, 0}, Got: %v", n1.Quadrants[3].Origin)
+	if !n1.Quadrants[3].Origin.NearlyEquals(Vector{200, 0}, 0.0001) {
+		t.Errorf("Origin of SE quadrant incorrect: Expected {200, 0}, Got: %v", n1.Quadrants[3].Origin)
 	}
 
 	// Check if new width is assigned (old width/2)
 	if n1.Quadrants[0].Width != 200.0 {
-		t.Errorf("Width of NE quadrant incorrect: Expected 200.0, Got: %f", n1.Quadrants[0].Width)
+		t.Errorf("Width of NW quadrant incorrect: Expected 200.0, Got: %f", n1.Quadrants[0].Width)
 	}
 }
 
@@ -325,7 +326,7 @@ func TestTreeEquals(t *testing.T) {
 	}
 
 	if bugTestTree1.Equals(bugTestTree3) {
-		t.Error("This should be false")
+		t.Errorf("Comparison of two identical QuadTrees failed (bodies = nil): Node1: %v, Node2: %v", bugTestTree1, bugTestTree3)
 	}
 }
 
@@ -340,7 +341,138 @@ var barnesBodies = []Body{
 	{Mass: 12, Position: Vector{315, 165}},
 }
 
-// func TestConstruct(t *testing.T) {
-// 	n := Construct(barnesBodies)
-// 	// Compare:
-// }
+var barnesTree = &Node{
+	Origin:       Vector{0, 0},
+	Width:        800,
+	Mass:         130,
+	CenterOfMass: Vector{424.5, 477.58},
+	Body:         nil,
+	Quadrants: [4]*Node{
+		{
+			Origin:       Vector{0, 400},
+			Width:        400,
+			Mass:         25,
+			CenterOfMass: Vector{121, 688},
+			Body:         nil,
+			Quadrants: [4]*Node{
+				{
+					Origin:       Vector{0, 600},
+					Width:        200,
+					Mass:         25,
+					CenterOfMass: Vector{121, 688},
+					Body:         nil,
+					Quadrants: [4]*Node{
+						{Origin: Vector{0, 700}, Width: 100},
+						{
+							Origin:       Vector{100, 700},
+							Width:        100,
+							Mass:         15,
+							CenterOfMass: Vector{105, 710},
+							Body:         &Body{Mass: 15, Position: Vector{105, 710}},
+							Quadrants:    [4]*Node{nil, nil, nil, nil},
+						},
+						{Origin: Vector{0, 600}, Width: 100},
+						{
+							Origin:       Vector{100, 600},
+							Width:        100,
+							Mass:         10,
+							CenterOfMass: Vector{145, 655},
+							Body:         &Body{Mass: 10, Position: Vector{145, 655}},
+							Quadrants:    [4]*Node{nil, nil, nil, nil},
+						},
+					},
+				},
+				{Origin: Vector{200, 600}, Width: 200},
+				{Origin: Vector{0, 400}, Width: 200},
+				{Origin: Vector{200, 400}, Width: 200},
+			},
+		},
+		{
+			Origin:       Vector{400, 400},
+			Width:        400,
+			Mass:         63,
+			CenterOfMass: Vector{627.4, 592.94},
+			Body:         nil,
+			Quadrants: [4]*Node{
+				{
+					Origin:       Vector{400, 600},
+					Width:        200,
+					Mass:         20,
+					CenterOfMass: Vector{595, 615},
+					Body:         &Body{Mass: 20, Position: Vector{595, 615}},
+					Quadrants:    [4]*Node{nil, nil, nil, nil},
+				},
+				{
+					Origin:       Vector{600, 600},
+					Width:        200,
+					Mass:         18,
+					CenterOfMass: Vector{625, 635},
+					Body:         &Body{Mass: 18, Position: Vector{625, 635}},
+					Quadrants:    [4]*Node{nil, nil, nil, nil},
+				},
+				{Origin: Vector{400, 400}, Width: 200},
+				{
+					Origin:       Vector{600, 400},
+					Width:        200,
+					Mass:         25,
+					CenterOfMass: Vector{655, 545},
+					Body:         &Body{Mass: 25, Position: Vector{655, 545}},
+					Quadrants:    [4]*Node{nil, nil, nil, nil},
+				},
+			},
+		},
+		{
+			Origin:       Vector{0, 0},
+			Width:        400,
+			Mass:         42,
+			CenterOfMass: Vector{300.7, 179.3},
+			Body:         nil,
+			Quadrants: [4]*Node{
+				{Origin: Vector{0, 200}, Width: 200},
+				{Origin: Vector{200, 200}, Width: 200},
+				{Origin: Vector{0, 0}, Width: 200},
+				{
+					Origin:       Vector{200, 0},
+					Width:        200,
+					Mass:         42,
+					CenterOfMass: Vector{300.7, 179.3},
+					Body:         nil,
+					Quadrants: [4]*Node{
+						{
+							Origin:       Vector{200, 100},
+							Width:        100,
+							Mass:         30,
+							CenterOfMass: Vector{295, 185},
+							Body:         &Body{Mass: 30, Position: Vector{295, 185}},
+							Quadrants:    [4]*Node{nil, nil, nil, nil},
+						},
+						{
+							Origin:       Vector{300, 100},
+							Width:        100,
+							Mass:         12,
+							CenterOfMass: Vector{315, 165},
+							Body:         &Body{Mass: 12, Position: Vector{315, 165}},
+							Quadrants:    [4]*Node{nil, nil, nil, nil},
+						},
+						{Origin: Vector{200, 0}, Width: 100},
+						{Origin: Vector{300, 0}, Width: 100},
+					},
+				},
+			},
+		},
+		{Origin: Vector{400, 0}, Width: 400},
+	},
+}
+
+func TestConstruct(t *testing.T) {
+	n := Construct(barnesBodies)
+	n.Print()
+
+	fmt.Println()
+
+	barnesTree.Print()
+
+	if !n.Equals(barnesTree) {
+		t.Error("Constructing a Quadtree with Barnes-Hut failed")
+	}
+}
