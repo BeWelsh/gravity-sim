@@ -106,14 +106,6 @@ func Construct(bodies []Body) Node {
 }
 
 func (n *Node) Insert(b Body) {
-	var noBody = false
-	// If node x does not contain a body, put the new body b here.
-	if n.Body == nil {
-		n.Body = &b
-		noBody = true
-		n.UpdateCenterOfMass(b)
-	}
-
 	// If node x is an internal node, update the center-of-mass and total mass of x.
 	// Recursively insert the body b in the appropriate quadrant.
 	if !n.IsLeaf() {
@@ -121,9 +113,15 @@ func (n *Node) Insert(b Body) {
 		for _, q := range n.Quadrants {
 			if q.Contains(b.Position) {
 				q.Insert(b)
-				n.Body = nil
 			}
 		}
+		return
+	}
+
+	// If node x does not contain a body, put the new body b here.
+	if n.Body == nil {
+		n.Body = &b
+		n.UpdateCenterOfMass(b)
 		return
 	}
 
@@ -132,76 +130,18 @@ func (n *Node) Insert(b Body) {
 	// Then, recursively insert both b and c into the appropriate quadrant(s).
 	// Since b and c may still end up in the same quadrant, there may be several subdivisions during a single insertion.
 	// Finally, update the center-of-mass and total mass of x.
-	if !noBody {
-		n.CreateQuadrants()
-		c := n.Body
-		n.Body = nil
+	n.CreateQuadrants()
+	c := n.Body
+	n.Body = nil
 
-		for _, q := range n.Quadrants {
-			if q.Contains(b.Position) {
-				q.Insert(b)
-			}
-			if q.Contains(c.Position) {
-				q.Insert(*c)
-			}
+	for _, q := range n.Quadrants {
+		if q.Contains(b.Position) {
+			q.Insert(b)
 		}
-
-		n.UpdateCenterOfMass(b)
-		n.UpdateCenterOfMass(*c)
-	}
-}
-
-// AI written helper method for printing quadtrees
-func (n *Node) Print() {
-	n.printHelper("", true)
-}
-
-func (n *Node) printHelper(prefix string, isLast bool) {
-	if n == nil {
-		return
-	}
-
-	connector := "├── "
-	if isLast {
-		connector = "└── "
-	}
-
-	bounds := fmt.Sprintf("[%.0f,%.0f to %.0f,%.0f]",
-		n.Origin.X, n.Origin.Y,
-		n.Origin.X+n.Width, n.Origin.Y+n.Width)
-
-	if n.Body != nil {
-		fmt.Printf("%s%s%s Body(mass=%.1f, pos=(%.1f,%.1f))\n",
-			prefix, connector, bounds,
-			n.Body.Mass, n.Body.Position.X, n.Body.Position.Y)
-	} else if n.Mass > 0 {
-		fmt.Printf("%s%s%s CoM=(%.1f,%.1f) mass=%.1f\n",
-			prefix, connector, bounds,
-			n.CenterOfMass.X, n.CenterOfMass.Y, n.Mass)
-	} else {
-		fmt.Printf("%s%s%s empty\n", prefix, connector, bounds)
-	}
-
-	childPrefix := prefix
-	if isLast {
-		childPrefix += "    "
-	} else {
-		childPrefix += "│   "
-	}
-
-	labels := []string{"NW", "NE", "SW", "SE"}
-	lastIdx := -1
-	for i := 3; i >= 0; i-- {
-		if n.Quadrants[i] != nil {
-			lastIdx = i
-			break
+		if q.Contains(c.Position) {
+			q.Insert(*c)
 		}
 	}
 
-	for i, child := range n.Quadrants {
-		if child != nil {
-			fmt.Printf("%s%s: ", childPrefix, labels[i])
-			child.printHelper(childPrefix, i == lastIdx)
-		}
-	}
+	n.UpdateCenterOfMass(b)
 }

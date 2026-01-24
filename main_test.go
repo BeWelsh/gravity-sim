@@ -1,7 +1,6 @@
 package main
 
 import (
-	"fmt"
 	"math"
 	"testing"
 )
@@ -466,11 +465,6 @@ var barnesTree = &Node{
 
 func TestConstruct(t *testing.T) {
 	n := Construct(barnesBodies)
-	n.Print()
-
-	fmt.Println()
-
-	barnesTree.Print()
 
 	if !n.Equals(barnesTree) {
 		t.Error("Constructing a Quadtree with Barnes-Hut failed")
